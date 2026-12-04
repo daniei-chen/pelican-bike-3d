@@ -1,0 +1,16 @@
+{
+  "name": "pelican-bike-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "鹈鹕骑自行车 3D 动画（Three.js，单文件 HTML）",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "shot": "node tools/shot.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.65.2",
+    "three": "^0.187.0"
+  }
+}
