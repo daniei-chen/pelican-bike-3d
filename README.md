@@ -10,12 +10,24 @@
 ![单文件](https://img.shields.io/badge/单文件-776%20KB-2ea043?style=flat-square)
 ![离线可用](https://img.shields.io/badge/离线可用-100%25-8957e5?style=flat-square)
 
+<img src="docs/preview-landscape.png" alt="横屏预览" width="100%">
+
 </div>
 
 > 全部内容由代码生成：模型是程序化几何体，贴图用 Canvas 绘制，声音用 WebAudio 合成。
 > 仓库里没有任何图片、模型或音频文件，运行时也不请求任何网络资源。
 
 <sub>A pelican riding a bicycle around an island — a 3D animation packed into one HTML file. No dependencies, no network requests.</sub>
+
+## 预览
+
+![镜头模式总览：环绕、跟拍、侧面、正面、俯视、第一人称、电影镜头、夜晚、抛鱼喂食](docs/gallery.jpg)
+
+<p align="center">
+  <img src="docs/preview-portrait.png" alt="竖屏预览" width="240">
+</p>
+
+<p align="center"><sub>竖屏（390 × 844）</sub></p>
 
 ## 快速开始
 
@@ -65,6 +77,7 @@
 
 ```
 index.html          成品（构建产物，不要手改）
+docs/               预览图
 src/
   main.js           入口：渲染器、后期、相机、交互
   pelican.js        鹈鹕：建模、骨架、IK、二级动画
