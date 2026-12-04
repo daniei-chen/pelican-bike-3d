@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>鹈鹕骑单车 · 3D</title>
+<!-- 单文件离线 3D 动画。场景、模型、纹理、音效全部由代码程序化生成；内含 three.js（MIT License，© three.js authors）。 -->
+<style>
+  :root { --glass: rgba(16, 26, 38, 0.56); --line: rgba(255, 255, 255, 0.14); --txt: #f3f6f9; --acc: #ffb347; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1620; }
+  #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+  #ui { position: fixed; inset: 0; pointer-events: none; color: var(--txt); user-select: none; -webkit-user-select: none;
+    font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif; transition: opacity .35s; }
+  #ui.hidden { opacity: 0; }
+  #ui.hidden * { pointer-events: none !important; }
+  .title { position: absolute; left: 22px; top: 16px; text-shadow: 0 2px 12px rgba(0, 0, 0, .4); }
+  .title h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: .1em; }
+  .title p { margin: 3px 0 0; font-size: 11px; opacity: .82; letter-spacing: .16em; }
+  .bottom { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center;
+    gap: 8px; width: max-content; max-width: calc(100vw - 24px); pointer-events: none; }
+  .dock { display: flex; flex-wrap: wrap; gap: 8px 14px;
+    align-items: center; justify-content: center; width: max-content; max-width: calc(100vw - 24px); box-sizing: border-box;
+    padding: 9px 14px; border-radius: 16px; background: var(--glass); border: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(12px) saturate(1.2); backdrop-filter: blur(12px) saturate(1.2); box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
+    pointer-events: auto; }
+  .seg { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+  button { font: inherit; font-size: 13px; color: var(--txt); background: rgba(255, 255, 255, .08); border: 1px solid transparent;
+    border-radius: 9px; padding: 6px 10px; cursor: pointer; white-space: nowrap; transition: background .15s, transform .05s; }
+  button:hover { background: rgba(255, 255, 255, .2); }
+  button:active { transform: translateY(1px); }
+  button.on { background: rgba(255, 179, 71, .92); color: #2a1a00; font-weight: 600; }
+  .ctl { display: flex; align-items: center; gap: 7px; font-size: 12px; }
+  .ctl .lab { opacity: .8; }
+  .ctl .val { min-width: 52px; font-variant-numeric: tabular-nums; opacity: .92; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 110px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .3); outline: none; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--acc); border: 2px solid #fff; cursor: pointer; }
+  input[type=range]::-moz-range-thumb { width: 11px; height: 11px; border-radius: 50%; background: var(--acc); border: 2px solid #fff; cursor: pointer; }
+  .hint { font-size: 12px; opacity: .78;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .55); white-space: nowrap; }
+  #fade { position: fixed; inset: 0; background: #0d1620; display: flex; align-items: center; justify-content: center;
+    pointer-events: none; transition: opacity 1s ease; }
+  #fade.off { opacity: 0; }
+  #fade .msg { color: #dfe7ee; font: 15px/1.8 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; text-align: center; padding: 24px; }
+  @media (max-width: 820px) {
+    .hint { display: none; }
+    input[type=range] { width: 84px; }
+    .title h1 { font-size: 18px; }
+    button { padding: 6px 8px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div id="ui"></div>
+<div id="fade"></div>
+<!--BUNDLE-->
+</body>
+</html>
